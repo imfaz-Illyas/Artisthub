@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PULSE — Email preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e7e6e1;font-family:'Inter',ui-sans-serif,system-ui;color:#1B1B1F;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px;margin:32px auto;padding:0 16px}
+  .label{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#6b6b78;font-weight:600;margin-bottom:8px}
+
+  /* Inbox-shell */
+  .client{background:white;border:1px solid #d8d6cf;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(27,27,31,.18)}
+  .client .head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #ececec;background:#fafafa}
+  .client .head .dot{width:10px;height:10px;border-radius:50%}
+  .client .head .url{flex:1;text-align:center;font-size:12px;color:#71717A;font-family:ui-monospace,SFMono-Regular,monospace}
+
+  /* Email header (subject/from/to) */
+  .meta{padding:18px 24px;border-bottom:1px solid #ececec}
+  .meta .subject{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0 0 14px}
+  .meta dl{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;margin:0;font-size:13px}
+  .meta dt{color:#71717A}
+  .meta dd{margin:0;color:#1B1B1F}
+  .meta dd .pill{display:inline-block;background:#F0EBDF;border-radius:999px;padding:2px 8px;font-size:11px;color:#1B1B1F;font-weight:500}
+
+  /* Email body — this is the actual email content */
+  .email{background:#F8F5EE;padding:32px}
+  .card{max-width:600px;margin:0 auto;background:white;border-radius:18px;overflow:hidden;border:1px solid rgba(27,27,31,.06);box-shadow:0 20px 40px -30px rgba(27,27,31,.18)}
+  .brand{padding:24px 28px;background:#1B1B1F;color:white;display:flex;align-items:center;gap:10px}
+  .brand .logo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#FFB597;color:#1B1B1F;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui;font-weight:800}
+  .brand .word{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui;font-weight:800;letter-spacing:.18em;font-size:14px}
+  .brand .tag{margin-left:auto;font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.15em}
+
+  .body{padding:28px 28px 32px}
+  .body .eyebrow{display:inline-flex;align-items:center;gap:6px;background:#C7F26C;color:#1B1B1F;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+  .body h1{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui;font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.015em;margin:14px 0 6px}
+  .body .lede{margin:0;color:#52525B;font-size:15px;line-height:1.55}
+  .body .lede strong{color:#1B1B1F}
+
+  .details{margin:22px 0;background:#F8F5EE;border-radius:14px;padding:18px 20px;border:1px solid rgba(27,27,31,.06)}
+  .details .row{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:14px;padding:7px 0;border-bottom:1px dashed rgba(27,27,31,.08)}
+  .details .row:last-child{border-bottom:0}
+  .details .k{color:#71717A;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;align-self:center}
+  .details .v{color:#1B1B1F;font-weight:500}
+  .details .v.amt{display:inline-block;background:#C7F26C;border-radius:999px;padding:2px 10px;font-weight:600}
+
+  .msg{margin-top:18px;background:#FFFAF5;border-left:3px solid #FFB597;border-radius:0 12px 12px 0;padding:16px 20px;font-size:14px;line-height:1.6;color:#1B1B1F;white-space:pre-line}
+
+  .actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+  .btn-dark{background:#1B1B1F;color:white}
+  .btn-light{background:white;color:#1B1B1F;border:1px solid rgba(27,27,31,.12)}
+
+  .small{margin-top:18px;color:#71717A;font-size:12px;line-height:1.6}
+  .small a{color:#1B1B1F}
+
+  .foot{padding:18px 28px;background:#FAFAFA;border-top:1px solid #ececec;font-size:11px;color:#71717A;line-height:1.6;text-align:center}
+  .foot a{color:#1B1B1F}
+
+  @media (max-width:520px){
+    .body h1{font-size:24px}
+    .meta dl{grid-template-columns:76px 1fr}
+    .details .row{grid-template-columns:1fr;gap:2px}
+    .details .k{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="label">What the artist receives in their inbox</p>
+
+  <div class="client">
+    <!-- Email client chrome -->
+    <div class="head">
+      <span class="dot" style="background:#fb7185"></span>
+      <span class="dot" style="background:#FFB597"></span>
+      <span class="dot" style="background:#C7F26C"></span>
+      <span class="url">📧  inbox · kaer.vex@protonmail.com</span>
+    </div>
+
+    <!-- Email metadata -->
+    <div class="meta">
+      <h2 class="subject">[PULSE] New booking enquiry for Kaer Vex — Jane Booker, Awakenings</h2>
+      <dl>
+        <dt>From</dt><dd><strong>PULSE Bookings</strong> &lt;bookings@pulse.io&gt;</dd>
+        <dt>To</dt><dd>kaer.vex@protonmail.com</dd>
+        <dt>Reply-To</dt><dd><strong>Jane Booker</strong> &lt;jane@awakenings.nl&gt; <span class="pill">↪ replies go straight to her</span></dd>
+        <dt>Date</dt><dd>Mon, 5 May 2026 at 14:32</dd>
+      </dl>
+    </div>
+
+    <!-- Email body -->
+    <div class="email">
+      <div class="card">
+
+        <div class="brand">
+          <span class="logo">P</span>
+          <span class="word">PULSE</span>
+          <span class="tag">Booking notification</span>
+        </div>
+
+        <div class="body">
+          <span class="eyebrow">● New booking enquiry</span>
+          <h1>Hi Kaer Vex,</h1>
+          <p class="lede"><strong>Jane Booker</strong> from <strong>Awakenings</strong> would like to book you for an upcoming event. Here are the details they sent:</p>
+
+          <div class="details">
+            <div class="section-h">📅 Event details</div>
+            <div class="row"><span class="k">Event</span><span class="v">Awakenings · Spaarnwoude · Open Air</span></div>
+            <div class="row"><span class="k">Date</span><span class="v">Saturday, 12 July 2026</span></div>
+            <div class="row"><span class="k">Venue &amp; city</span><span class="v">Spaarnwoude, Amsterdam, NL</span></div>
+            <div class="row"><span class="k">Expected capacity</span><span class="v">12,000 attendees</span></div>
+            <div class="row"><span class="k">Set length</span><span class="v">90 minutes — peak slot, 02:00–03:30</span></div>
+            <div class="row"><span class="k">Budget range</span><span class="v"><span class="amt">€3,000 – €4,500</span></span></div>
+          </div>
+
+          <div class="block">
+            <div class="block-h">🏛  A bit about us</div>
+            <p class="block-p">Awakenings is a Dutch outdoor festival running since 1997, hosting 80,000+ over 3 days at Spaarnwoude. Our hard-techno main stage is curated together with Tresor's residents this year. Last year's headliners included Charlotte de Witte, FJAAK and Rebekah.</p>
+          </div>
+
+          <div class="block">
+            <div class="block-h">🔧  Tech notes / requests</div>
+            <p class="block-p">Pioneer DJM-V10, four CDJ-3000s, monitor wedges. Travel &amp; accommodation for two covered. Hospitality rider as specified — please share yours when you reply.</p>
+          </div>
+
+          <div class="signoff">
+            <p style="margin:0">Looking forward to hearing back!</p>
+            <p style="margin:6px 0 0;font-weight:600">Jane Booker<br/><span style="font-weight:400;color:#71717A;font-size:13px">Head of Bookings · Awakenings</span></p>
+          </div>
+
+          <div class="actions">
+            <a href="#" class="btn btn-dark">↩  Reply to Jane</a>
+            <a href="#" class="btn btn-light">Open thread on PULSE →</a>
+          </div>
+
+          <p class="small">
+            <strong>Tip:</strong> just hit Reply in your mail client — your response goes straight to <strong>jane@awakenings.nl</strong>. PULSE keeps a copy on the booking thread for your records.
+          </p>
+        </div>
+
+        <div class="foot">
+          You're receiving this because <strong>Kaer Vex</strong> has a verified profile on PULSE.<br/>
+          <a href="#">Manage notifications</a> · <a href="#">Privacy</a> · <a href="#">Unsubscribe from booking emails</a><br/>
+          PULSE GmbH · Karl-Marx-Allee 84, 10243 Berlin
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <p class="label" style="margin-top:32px">How the booker sees it after they hit "Send"</p>
+
+  <div class="client">
+    <div class="head">
+      <span class="dot" style="background:#fb7185"></span>
+      <span class="dot" style="background:#FFB597"></span>
+      <span class="dot" style="background:#C7F26C"></span>
+      <span class="url">pulse.io / artists / kaer-vex</span>
+    </div>
+    <div style="padding:32px;background:#F8F5EE;text-align:center">
+      <div style="display:inline-grid;place-items:center;height:56px;width:56px;border-radius:50%;background:#C7F26C;font-size:24px;margin-bottom:14px">✓</div>
+      <h3 style="font-family:'Bricolage Grotesque',ui-sans-serif,system-ui;font-weight:800;font-size:22px;margin:0 0 8px;letter-spacing:-.01em">Paid €5. Message delivered.</h3>
+      <p style="margin:0;color:#52525B;font-size:14px;line-height:1.5">Forwarded to <strong>Kaer Vex</strong>'s booking inbox (ka***@protonmail.com).<br/>PULSE never shares the artist's address with senders.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:36px;color:#52525B;font-size:13px;line-height:1.6;max-width:580px">
+    <strong>The flow:</strong> Booker writes a message → pays €5 → PULSE backend looks up the artist's private booking email → sends through Resend → artist receives it in their inbox with <em>Reply-To</em> set to the booker's address. When the artist hits "Reply" in Gmail/Outlook/Apple Mail, the response goes directly to the booker. PULSE keeps a copy of the thread on its end for analytics and record-keeping.
+  </p>
+
+</div>
+</body>
+</html>
